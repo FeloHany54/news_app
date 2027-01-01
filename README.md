@@ -1,16 +1,52 @@
-# news_app
+# Bitcoin News App
 
-A new Flutter project.
+A Flutter mobile app for browsing Bitcoin-related news from [NewsAPI](https://newsapi.org/). The app displays matching headlines and article images in a dark-themed interface, and lets users open an article's details.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Fetches article data from the NewsAPI `everything` endpoint.
+- Displays article images, publication dates, and headlines in a scrollable feed.
+- Opens a dedicated article details screen.
+- Includes a fallback image when an article has no image.
 
-A few resources to get you started if this is your first Flutter project:
+## Tech stack
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Flutter and Dart
+- `http` for API requests
+- NewsAPI for article data
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Getting started
+
+### Requirements
+
+- Flutter SDK compatible with Dart 3.8 or later
+- A NewsAPI account and API key
+
+### Run locally
+
+```bash
+git clone https://github.com/FeloHany54/news_app.git
+cd news_app
+flutter pub get
+flutter run
+```
+
+The app currently requests articles for the fixed search term `bitcoin`. API availability and results depend on the NewsAPI account and plan.
+
+> **Before production use:** The API key is currently embedded in the Flutter client. Client-side keys can be extracted from an app bundle; use a backend to protect the key, or another approach appropriate for your deployment, before shipping this app.
+
+## Project structure
+
+```text
+lib/
+├── app_api.dart                  # NewsAPI request
+├── main.dart                     # App entry point
+├── model/
+│   └── news_response.dart        # API response models
+├── screens/
+│   ├── details_screen.dart       # Article details
+│   └── home_screen.dart          # News feed
+└── widgets/
+    ├── image_item_witget.dart    # Network article image
+    └── news_item_widget.dart     # Article preview
+```

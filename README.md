@@ -1,10 +1,10 @@
-# Bitcoin News App
+# News App
 
-A Flutter mobile app for browsing Bitcoin-related news from [NewsAPI](https://newsapi.org/). The app displays matching headlines and article images in a dark-themed interface, and lets users open an article's details.
+A Flutter news app that fetches articles from [NewsAPI](https://newsapi.org/) and displays headlines, publication dates, and images in a scrollable feed. Readers can open an article to view its details.
 
 ## Features
 
-- Fetches article data from the NewsAPI `everything` endpoint.
+- Fetches article data from NewsAPI.
 - Displays article images, publication dates, and headlines in a scrollable feed.
 - Opens a dedicated article details screen.
 - Includes a fallback image when an article has no image.
@@ -31,7 +31,7 @@ flutter pub get
 flutter run
 ```
 
-The app currently requests articles for the fixed search term `bitcoin`. API availability and results depend on the NewsAPI account and plan.
+The articles shown depend on the NewsAPI query configured in the app and the API account's availability and plan.
 
 > **Before production use:** The API key is currently embedded in the Flutter client. Client-side keys can be extracted from an app bundle; use a backend to protect the key, or another approach appropriate for your deployment, before shipping this app.
 
